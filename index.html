@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RECASENS.CAT — Full Tècnic núm. 00/58</title>
+    <!-- Carreguem Tailwind CSS per a l'estructura responsiva i utilitats -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tipografies monoespaiades inspirades en màquines d'escriure Olivetti i plànols tècnics -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        mono: ['"IBM Plex Mono"', '"Courier Prime"', 'monospace'],
+                        typewriter: ['"Courier Prime"', 'monospace'],
+                    },
+                    colors: {
+                        industrial: {
+                            bg: '#D4D3CE',       /* Gris paper tècnic / esmalt industrial clar */
+                            panel: '#E6E5E0',    /* Superfície de xapa pintada */
+                            dark: '#1C1D1E',     /* Negre mat / ferro colat */
+                            charcoal: '#2E3032', /* Gris antracita */
+                            steel: '#8C8E91',    /* Acer raspallat */
+                            border: '#1C1D1E',   /* Línies de dibuix tècnic */
+                            amber: '#D97706',    /* Llum pilot ambre */
+                            red: '#B91C1C',      /* Segell de tinta / botó d'aturada */
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Textura subtil de gra de paper i soroll industrial */
+        body {
+            background-color: #D4D3CE;
+            background-image: 
+                radial-gradient(#1c1d1e12 1px, transparent 0),
+                linear-gradient(to right, #1c1d1e08 1px, transparent 1px),
+                linear-gradient(to bottom, #1c1d1e08 1px, transparent 1px);
+            background-size: 24px 24px, 48px 48px, 48px 48px;
+            color: #1C1D1E;
+        }
+
+        /* Cargols ranurats industrials a les cantonades de la placa */
+        .screw {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #b5b7ba 0%, #7c7e82 100%);
+            border: 1.5px solid #1C1D1E;
+            position: relative;
+            box-shadow: inset 0 1px 1px rgba(255,255,255,0.6), 0 1px 2px rgba(0,0,0,0.3);
+        }
+        .screw::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 15%;
+            right: 15%;
+            height: 1.5px;
+            background-color: #1C1D1E;
+            transform: translateY(-50%) rotate(var(--angle, 35deg));
+        }
+
+        /* Efecte de relleu metàl·lic per a la placa de característiques */
+        .metal-plate {
+            box-shadow: 
+                6px 6px 0px #1C1D1E,
+                inset 0 1px 0 rgba(255, 255, 255, 0.7);
+        }
+
+        /* Botó mecànic tipus interruptor de quadre elèctric */
+        .mech-button {
+            box-shadow: 0 4px 0 #1C1D1E;
+            transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
+        }
+        .mech-button:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #1C1D1E;
+        }
+
+        /* Segell de cautxú estampat */
+        .rubber-stamp {
+            border: 2.5px solid #B91C1C;
+            color: #B91C1C;
+            transform: rotate(-4deg);
+            mask-image: radial-gradient(circle, rgba(0,0,0,0.92) 60%, rgba(0,0,0,0.75) 100%);
+            -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,0.92) 60%, rgba(0,0,0,0.75) 100%);
+        }
+
+        /* Parpelleig suau del pilot lluminós */
+        @keyframes pulse-pilot {
+            0%, 100% { opacity: 1; box-shadow: 0 0 8px #D97706, inset 0 1px 2px rgba(255,255,255,0.8); }
+            50% { opacity: 0.45; box-shadow: 0 0 2px #D97706, inset 0 1px 2px rgba(255,255,255,0.4); }
+        }
+        .pilot-light {
+            animation: pulse-pilot 2.8s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="font-mono min-h-screen flex flex-col justify-between p-4 sm:p-8 selection:bg-industrial-dark selection:text-industrial-panel">
+
+    <!-- Capçalera tècnica superior -->
+    <header class="max-w-3xl w-full mx-auto border-b-2 border-industrial-dark pb-3 mb-6 flex flex-wrap items-center justify-between gap-2 text-xs uppercase tracking-wider">
+        <div class="flex items-center gap-2">
+            <span class="inline-block w-3 h-3 bg-industrial-dark"></span>
+            <span class="font-bold">DEPARTAMENT DE TELECOMUNICACIONS I ARXIU</span>
+        </div>
+        <div class="text-industrial-charcoal font-medium">
+            REF. EXPEDIENT: <span class="underline">REC-1958/CAT</span>
+        </div>
+    </header>
+
+    <!-- Cos principal: Placa de característiques i consola de control -->
+    <main class="max-w-3xl w-full mx-auto my-auto">
+        <section class="bg-industrial-panel border-2 border-industrial-dark rounded-sm p-5 sm:p-8 relative metal-plate">
+            
+            <!-- Cargols a les 4 cantonades -->
+            <div class="screw absolute top-3 left-3" style="--angle: 28deg;"></div>
+            <div class="screw absolute top-3 right-3" style="--angle: -42deg;"></div>
+            <div class="screw absolute bottom-3 left-3" style="--angle: 75deg;"></div>
+            <div class="screw absolute bottom-3 right-3" style="--angle: 12deg;"></div>
+
+            <!-- Franja superior de la placa identificativa -->
+            <div class="border-2 border-industrial-dark bg-industrial-dark text-industrial-panel px-4 py-3 mt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                    <p class="text-[10px] tracking-[0.2em] text-industrial-steel uppercase">UNITAT CENTRAL DE CONTINGUTS</p>
+                    <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">RECASENS.CAT</h1>
+                </div>
+                <div class="flex items-center gap-3 bg-industrial-charcoal px-3 py-1.5 border border-industrial-steel/40 rounded-sm self-start sm:self-center">
+                    <span id="pilot-bulb" class="w-3.5 h-3.5 rounded-full bg-amber-500 border border-black pilot-light"></span>
+                    <span id="pilot-label" class="text-xs font-semibold tracking-widest uppercase text-amber-400">EN REPOS</span>
+                </div>
+            </div>
+
+            <!-- Graella d'especificacions tècniques -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 border-x-2 border-b-2 border-industrial-dark text-xs">
+                <div class="p-3 border-b sm:border-b-0 sm:border-r-2 border-industrial-dark">
+                    <span class="block text-[10px] text-industrial-charcoal uppercase">ESTAT DE LA MAQUINÀRIA</span>
+                    <span class="font-bold text-sm">0% D'ACTIVITAT</span>
+                </div>
+                <div class="p-3 border-b sm:border-b-0 sm:border-r-2 border-industrial-dark">
+                    <span class="block text-[10px] text-industrial-charcoal uppercase">FITXES PERFORADES</span>
+                    <span class="font-bold text-sm">0000 / 0000</span>
+                </div>
+                <div class="p-3">
+                    <span class="block text-[10px] text-industrial-charcoal uppercase">ÚLTIMA REVISIÓ</span>
+                    <span class="font-bold text-sm">AVUI MATEIX (TOT IGUAL)</span>
+                </div>
+            </div>
+
+            <!-- Missatge central amb estètica de full mecanografiat -->
+            <div class="my-7 relative py-4 px-2 sm:px-4">
+                <!-- Segell estampat -->
+                <div class="rubber-stamp inline-block px-3 py-1 font-bold text-xs sm:text-sm tracking-widest uppercase mb-4 select-none">
+                    SENSE NOVETATS AL TALLER
+                </div>
+
+                <h2 class="font-typewriter text-xl sm:text-2xl font-bold leading-snug mb-4">
+                    Atenció, visitant: de moment, en aquest domini no hi ha absolutament res a mostrar.
+                </h2>
+
+                <div class="font-typewriter text-sm sm:text-base leading-relaxed space-y-3 text-industrial-charcoal border-l-2 border-industrial-dark pl-4">
+                    <p>
+                        Els operaris del torn de tarda estan calibrant els relés, engreixant els engranatges i buscant on hem deixat el manual d'instruccions.
+                    </p>
+                    <p>
+                        Fins que no s'encenguin les calderes i arribin les noves cintes de paper perforat, aquest espai romandrà en estricte silenci administratiu.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Consola interactiva de comprovació -->
+            <div class="border-t-2 border-dashed border-industrial-dark pt-6 mt-4">
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+                    <button 
+                        id="check-btn"
+                        type="button"
+                        class="mech-button bg-industrial-dark hover:bg-industrial-charcoal text-industrial-panel font-bold text-xs sm:text-sm uppercase tracking-wider px-5 py-3.5 rounded-sm border border-industrial-dark cursor-pointer flex items-center justify-center gap-2.5"
+                    >
+                        <span class="inline-block w-2.5 h-2.5 bg-red-600 rounded-full border border-white/40"></span>
+                        <span>Premi per comprovar si ja hi ha res</span>
+                    </button>
+
+                    <div class="text-[11px] text-industrial-charcoal text-right leading-tight">
+                        <span class="block font-bold">LECTURES EFECTUADES: <span id="counter">0</span></span>
+                        <span>TOLERÀNCIA D'ERROR: ± 0,00 mm</span>
+                    </div>
+                </div>
+
+                <!-- Pantalla / Sortida de teleimpressora -->
+                <div id="teletype-box" class="mt-4 bg-[#C7C6C0] border-2 border-industrial-dark p-3.5 rounded-sm font-typewriter text-xs sm:text-sm min-h-[3.5rem] flex items-center">
+                    <span class="text-industrial-charcoal mr-2 font-bold">&gt;</span>
+                    <p id="teletype-output" class="text-industrial-dark">
+                        SISTEMA EN ESPERA. Prem el polsador per efectuar una lectura de l'arxiu.
+                    </p>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Peu de pàgina normatiu -->
+    <footer class="max-w-3xl w-full mx-auto border-t-2 border-industrial-dark pt-3 mt-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-industrial-charcoal">
+        <p>© RECASENS.CAT — Tots els drets reservats (fins i tot els que encara no existeixen).</p>
+        <p class="uppercase tracking-wider">IMPRÈS EN PAPER DIGITAL · SENSE PLOM</p>
+    </footer>
+
+    <!-- Lògica d'interacció de la teleimpressora -->
+    <script>
+        (function () {
+            const checkBtn = document.getElementById('check-btn');
+            const output = document.getElementById('teletype-output');
+            const counterEl = document.getElementById('counter');
+            const pilotBulb = document.getElementById('pilot-bulb');
+            const pilotLabel = document.getElementById('pilot-label');
+
+            // Missatges ocurrents estil informe tècnic dels anys 50/60
+            const diagnosticMessages = [
+                "INFORME #01: Hem mirat sota la taula de dibuix i darrere l'arxivador metàl·lic. Continua sense haver-hi res.",
+                "INFORME #02: S'ha enviat un telegrama urgent a la central. Resposta rebuda: «STOP. ENCARA NO. STOP.»",
+                "INFORME #03: L'agulla del galvanòmetre marca zero patater. L'entrepà de truita del tècnic, però, és a punt.",
+                "INFORME #04: Hem bufat la pols dels circuits i hem picat dos cops a la carcassa. Tot segueix meravellosament buit.",
+                "INFORME #05: Els enginyers informen que la idea principal encara s'està bullint al bany maria.",
+                "INFORME #06: Error 404 (edició 1959): Fitxa no trobada al calaix corresponent. Torneu-ho a provar més endavant.",
+                "INFORME #07: Si continueu prement el botó s'esgotarà la cinta de tinta de l'Olivetti. De debò, no hi ha res!"
+            ];
+
+            let pressCount = 0;
+            let isTyping = false;
+
+            function typeMessage(text) {
+                if (isTyping) return;
+                isTyping = true;
+                output.textContent = "";
+                
+                // Canvi temporal del pilot lluminós mentre "processa"
+                pilotBulb.classList.remove('bg-amber-500');
+                pilotBulb.classList.add('bg-red-600');
+                pilotLabel.textContent = "COMPROVANT...";
+                pilotLabel.classList.remove('text-amber-400');
+                pilotLabel.classList.add('text-red-400');
+
+                let index = 0;
+                const interval = setInterval(() => {
+                    output.textContent += text.charAt(index);
+                    index++;
+                    if (index >= text.length) {
+                        clearInterval(interval);
+                        isTyping = false;
+                        // Tornem el pilot a estat de repòs
+                        pilotBulb.classList.remove('bg-red-600');
+                        pilotBulb.classList.add('bg-amber-500');
+                        pilotLabel.textContent = "SENSE NOVETAT";
+                        pilotLabel.classList.remove('text-red-400');
+                        pilotLabel.classList.add('text-amber-400');
+                    }
+                }, 22);
+            }
+
+            checkBtn.addEventListener('click', () => {
+                if (isTyping) return;
+                const messageIndex = pressCount % diagnosticMessages.length;
+                pressCount++;
+                counterEl.textContent = pressCount;
+                typeMessage(diagnosticMessages[messageIndex]);
+            });
+        })();
+    </script>
+</body>
+</html>
